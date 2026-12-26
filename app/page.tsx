@@ -1,20 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { MapPin, Plus, Search, Compass, CalendarDays, Globe2, LockKeyhole, X, Trash2, Camera, ChevronDown, Map, Heart, Sparkles } from "lucide-react";
+import { MapPin, Plus, Search, Compass, Globe2, LockKeyhole, X, Trash2, Camera, Map, Heart, Sparkles } from "lucide-react";
+import cityData from "./cities.json";
 
 type Trip = { id: string; city: string; place: string; date: string; note: string; isPublic: boolean; region: string };
-const destinations = [
-  { city:"İstanbul",x:25,y:39,region:"Marmara" },{ city:"Edirne",x:13,y:29,region:"Marmara" },{ city:"Çanakkale",x:13,y:51,region:"Marmara" },
-  { city:"Bursa",x:29,y:48,region:"Marmara" },{ city:"Eskişehir",x:39,y:48,region:"İç Anadolu" },{ city:"Ankara",x:51,y:43,region:"İç Anadolu" },
-  { city:"Konya",x:48,y:62,region:"İç Anadolu" },{ city:"Antalya",x:39,y:78,region:"Akdeniz" },{ city:"Mersin",x:55,y:77,region:"Akdeniz" },
-  { city:"Adana",x:64,y:69,region:"Akdeniz" },{ city:"Gaziantep",x:76,y:66,region:"Güneydoğu Anadolu" },{ city:"Şanlıurfa",x:84,y:62,region:"Güneydoğu Anadolu" },
-  { city:"Diyarbakır",x:84,y:49,region:"Güneydoğu Anadolu" },{ city:"Van",x:96,y:40,region:"Doğu Anadolu" },{ city:"Erzurum",x:80,y:30,region:"Doğu Anadolu" },
-  { city:"Kars",x:94,y:22,region:"Doğu Anadolu" },{ city:"Trabzon",x:71,y:24,region:"Karadeniz" },{ city:"Rize",x:77,y:22,region:"Karadeniz" },
-  { city:"Samsun",x:59,y:28,region:"Karadeniz" },{ city:"Giresun",x:67,y:26,region:"Karadeniz" },{ city:"Sinop",x:53,y:22,region:"Karadeniz" },
-  { city:"Bolu",x:41,y:36,region:"Karadeniz" },{ city:"İzmir",x:20,y:64,region:"Ege" },{ city:"Muğla",x:27,y:82,region:"Ege" },
-  { city:"Denizli",x:31,y:69,region:"Ege" },{ city:"Aydın",x:22,y:72,region:"Ege" }
-];
+type Destination = { city: string; region: string; lat: number; lon: number; x: number; y: number };
+const destinations: Destination[] = cityData.map((city) => ({
+  ...city,
+  x: ((city.lon - 26) / 18.5) * 100,
+  y: ((42.3 - city.lat) / 6.7) * 100,
+}));
 const regions = ["Tümü","Marmara","Ege","Akdeniz","İç Anadolu","Karadeniz","Doğu Anadolu","Güneydoğu Anadolu"];
 
 export default function Home() {
@@ -25,11 +21,11 @@ export default function Home() {
   const [modal,setModal] = useState(false);
   const [city,setCity] = useState("Giresun");
   const [place,setPlace] = useState("");
-  const [date,setDate] = useState(new Date().toISOString().slice(0,10));
+  const [date,setDate] = useState(()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10));
   const [note,setNote] = useState("");
   const [isPublic,setIsPublic] = useState(false);
 
-  useEffect(() => { try { const saved=localStorage.getItem("turkiye-gezi-trips"); if(saved) setTrips(JSON.parse(saved)); } catch {} setReady(true); }, []);
+  useEffect(() => { try { const saved=localStorage.getItem("turkiye-gezi-trips"); if(saved) { const parsed: unknown=JSON.parse(saved); if(Array.isArray(parsed)) setTrips(parsed.filter((item): item is Trip => Boolean(item && typeof item==="object" && typeof item.id==="string" && typeof item.city==="string" && typeof item.place==="string" && typeof item.date==="string" && typeof item.note==="string" && typeof item.isPublic==="boolean" && typeof item.region==="string"))); } } catch { localStorage.removeItem("turkiye-gezi-trips"); } setReady(true); }, []);
   useEffect(() => { if(ready) localStorage.setItem("turkiye-gezi-trips",JSON.stringify(trips)); },[trips,ready]);
   const filtered = useMemo(()=>trips.filter(t=>(region==="Tümü"||t.region===region)&&[t.city,t.place,t.note].join(" ").toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr"))),[trips,region,query]);
   const addTrip = () => { if(!place.trim()) return; const found=destinations.find(d=>d.city===city); setTrips([{id:crypto.randomUUID(),city,place:place.trim(),date,note:note.trim(),isPublic,region:found?.region||"Diğer"},...trips]); setPlace("");setNote("");setModal(false); };
