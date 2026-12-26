@@ -52,12 +52,14 @@ export default function Home() {
           if (error) throw error;
           if (!active) return;
           setUserId(user.id);
-          if (data?.length) setTrips(data.map(item => ({
+          const cloudTrips: Trip[] = (data || []).map(item => ({
             id: item.id, city: item.province_name, place: item.title, date: item.visited_on,
             note: item.notes, isPublic: item.is_public,
             region: destinations.find(d => d.city === item.province_name)?.region || "Diğer"
-          })));
-          else setTrips(localTrips);
+          }));
+          const cloudKeys = new Set(cloudTrips.map(t => [t.city, t.place, t.date].join("|")));
+          const localOnly = localTrips.filter(t => !cloudKeys.has([t.city, t.place, t.date].join("|")));
+          setTrips([...cloudTrips, ...localOnly]);
         } else if (active) setTrips(localTrips);
       } catch { if (active) setTrips(localTrips); }
       if (active) setReady(true);
