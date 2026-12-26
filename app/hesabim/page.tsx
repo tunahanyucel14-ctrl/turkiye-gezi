@@ -16,9 +16,7 @@ export default function AccountPage() {
   const [notice,setNotice]=useState("");
   const [error,setError]=useState("");
   const [tripCount,setTripCount]=useState(0);
-  const supabase=createClient();
-
-  useEffect(()=>{let alive=true;(async()=>{
+  useEffect(()=>{let alive=true;const supabase=createClient();(async()=>{
     const {data:{user}}=await supabase.auth.getUser();
     if(!user){window.location.href="/giris";return;}
     if(!alive)return;
@@ -30,7 +28,7 @@ export default function AccountPage() {
   })();return()=>{alive=false;};},[]);
 
   async function saveProfile(event:FormEvent<HTMLFormElement>){
-    event.preventDefault();setSaving(true);setError("");setNotice("");
+    event.preventDefault();const supabase=createClient();setSaving(true);setError("");setNotice("");
     const {data:{user}}=await supabase.auth.getUser();
     if(!user){setError("Oturumun sona ermiş. Yeniden giriş yap.");setSaving(false);return;}
     const username=profile.username.trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
@@ -41,7 +39,7 @@ export default function AccountPage() {
   }
 
   async function importTrips(){
-    setImporting(true);setError("");setNotice("");
+    const supabase=createClient();setImporting(true);setError("");setNotice("");
     try{
       const {data:{user}}=await supabase.auth.getUser();
       if(!user)throw new Error("Oturum bulunamadı.");
@@ -63,7 +61,7 @@ export default function AccountPage() {
     finally{setImporting(false);}
   }
 
-  async function signOut(){await supabase.auth.signOut();window.location.href="/";}
+  async function signOut(){const supabase=createClient();await supabase.auth.signOut();window.location.href="/";}
   if(busy)return <main style={{padding:40,fontFamily:"Arial"}}>Hesabın yükleniyor…</main>;
   return <main style={{minHeight:"100vh",background:"#f8f7f2",padding:"34px 18px",fontFamily:"Arial,sans-serif",color:"#26352e"}}>
     <section style={{maxWidth:720,margin:"0 auto"}}>
