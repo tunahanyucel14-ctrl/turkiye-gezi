@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import { createClient } from "@/lib/supabase/client";
 const TravelMap = dynamic(() => import("./components/TravelMap"), { ssr: false });
 import { MapPin, Plus, Search, Compass, Globe2, LockKeyhole, X, Trash2, Camera, Map, Heart, Sparkles } from "lucide-react";
 import cityData from "./cities.json";
@@ -18,6 +19,7 @@ const regions = ["Tümü","Marmara","Ege","Akdeniz","İç Anadolu","Karadeniz","
 export default function Home() {
   const [trips,setTrips] = useState<Trip[]>([]);
   const [ready,setReady] = useState(false);
+  const [userId,setUserId] = useState<string|null>(null);
   const [region,setRegion] = useState("Tümü");
   const [query,setQuery] = useState("");
   const [modal,setModal] = useState(false);
@@ -27,11 +29,75 @@ export default function Home() {
   const [note,setNote] = useState("");
   const [isPublic,setIsPublic] = useState(false);
 
-  useEffect(() => { try { const saved=localStorage.getItem("turkiye-gezi-trips"); if(saved) { const parsed: unknown=JSON.parse(saved); if(Array.isArray(parsed)) setTrips(parsed.filter((item): item is Trip => { if(!item || typeof item!=="object") return false; const trip=item as Partial<Trip>; return typeof trip.id==="string" && typeof trip.city==="string" && typeof trip.place==="string" && typeof trip.date==="string" && typeof trip.note==="string" && typeof trip.isPublic==="boolean" && typeof trip.region==="string"; })); } } catch { localStorage.removeItem("turkiye-gezi-trips"); } setReady(true); }, []);
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
+      let localTrips: Trip[] = [];
+      try {
+        const saved = localStorage.getItem("turkiye-gezi-trips");
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed)) localTrips = parsed.filter((item): item is Trip => {
+            if (!item || typeof item !== "object") return false;
+            const trip = item as Partial<Trip>;
+            return typeof trip.id === "string" && typeof trip.city === "string" && typeof trip.place === "string" && typeof trip.date === "string" && typeof trip.note === "string" && typeof trip.isPublic === "boolean" && typeof trip.region === "string";
+          });
+        }
+      } catch { localStorage.removeItem("turkiye-gezi-trips"); }
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const { data, error } = await supabase.from("trips").select("id,province_name,title,visited_on,notes,is_public").eq("user_id", user.id).order("visited_on", { ascending: false });
+          if (error) throw error;
+          if (!active) return;
+          setUserId(user.id);
+          if (data?.length) setTrips(data.map(item => ({
+            id: item.id, city: item.province_name, place: item.title, date: item.visited_on,
+            note: item.notes, isPublic: item.is_public,
+            region: destinations.find(d => d.city === item.province_name)?.region || "Diğer"
+          })));
+          else setTrips(localTrips);
+        } else if (active) setTrips(localTrips);
+      } catch { if (active) setTrips(localTrips); }
+      if (active) setReady(true);
+    };
+    void load();
+    return () => { active = false; };
+  }, []);
   useEffect(() => { if(ready) { try { localStorage.setItem("turkiye-gezi-trips",JSON.stringify(trips)); } catch {} } },[trips,ready]);
   const filtered = useMemo(()=>trips.filter(t=>(region==="Tümü"||t.region===region)&&[t.city,t.place,t.note].join(" ").toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr"))),[trips,region,query]);
-  const addTrip = () => { if(!place.trim()) return; const found=destinations.find(d=>d.city===city); setTrips([{id:(typeof crypto!=="undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`),city,place:place.trim(),date,note:note.trim(),isPublic,region:found?.region||"Diğer"},...trips]); setPlace("");setNote("");setModal(false); };
-  const removeTrip = (id:string) => setTrips(trips.filter(t=>t.id!==id));
+  const addTrip = async () => {
+    if (!place.trim()) return;
+    const found = destinations.find(d => d.city === city);
+    const trip: Trip = { id: crypto.randomUUID(), city, place: place.trim(), date, note: note.trim(), isPublic, region: found?.region || "Diğer" };
+    if (userId) {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.from("trips").insert({
+          user_id: userId,
+          province_code: city.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          province_name: city,
+          title: trip.place,
+          visited_on: date,
+          notes: trip.note,
+          is_public: isPublic
+        }).select("id").single();
+        if (error) throw error;
+        if (data?.id) trip.id = data.id;
+      } catch {
+        window.alert("Gezi cihazına kaydedildi ancak hesabına eşitlenemedi. Hesabım bölümünden tekrar aktarabilirsin.");
+      }
+    }
+    setTrips([trip, ...trips]);
+    setPlace(""); setNote(""); setModal(false);
+  };
+  const removeTrip = (id:string) => {
+    setTrips(trips.filter(t=>t.id!==id));
+    if (userId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      void createClient().from("trips").delete().eq("id", id).eq("user_id", userId);
+    }
+  };
   const cityCount = new Set(trips.map(t=>t.city)).size;
 
   return <main className="shell">
