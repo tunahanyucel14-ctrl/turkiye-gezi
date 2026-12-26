@@ -1,0 +1,488 @@
+[
+  {
+    "city": "Adana",
+    "region": "Akdeniz",
+    "lat": 37.545247,
+    "lon": 35.394442
+  },
+  {
+    "city": "Adıyaman",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.760298,
+    "lon": 38.277299
+  },
+  {
+    "city": "Afyonkarahisar",
+    "region": "Ege",
+    "lat": 38.75686,
+    "lon": 30.538704
+  },
+  {
+    "city": "Ağrı",
+    "region": "Doğu Anadolu",
+    "lat": 39.719125,
+    "lon": 43.050489
+  },
+  {
+    "city": "Aksaray",
+    "region": "İç Anadolu",
+    "lat": 38.370542,
+    "lon": 34.026907
+  },
+  {
+    "city": "Amasya",
+    "region": "Karadeniz",
+    "lat": 40.650325,
+    "lon": 35.832915
+  },
+  {
+    "city": "Ankara",
+    "region": "İç Anadolu",
+    "lat": 40.130753,
+    "lon": 33.087068
+  },
+  {
+    "city": "Antalya",
+    "region": "Akdeniz",
+    "lat": 37.045639,
+    "lon": 31.789676
+  },
+  {
+    "city": "Ardahan",
+    "region": "Doğu Anadolu",
+    "lat": 41.110297,
+    "lon": 42.703558
+  },
+  {
+    "city": "Artvin",
+    "region": "Karadeniz",
+    "lat": 41.183081,
+    "lon": 41.828745
+  },
+  {
+    "city": "Aydın",
+    "region": "Ege",
+    "lat": 37.673913,
+    "lon": 28.313204
+  },
+  {
+    "city": "Balıkesir",
+    "region": "Marmara",
+    "lat": 39.644633,
+    "lon": 27.883441
+  },
+  {
+    "city": "Bartın",
+    "region": "Karadeniz",
+    "lat": 41.635046,
+    "lon": 32.336621
+  },
+  {
+    "city": "Batman",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.883574,
+    "lon": 41.127756
+  },
+  {
+    "city": "Bayburt",
+    "region": "Karadeniz",
+    "lat": 40.255161,
+    "lon": 40.220504
+  },
+  {
+    "city": "Bilecik",
+    "region": "Marmara",
+    "lat": 40.14351,
+    "lon": 29.975291
+  },
+  {
+    "city": "Bingöl",
+    "region": "Doğu Anadolu",
+    "lat": 38.886127,
+    "lon": 40.497233
+  },
+  {
+    "city": "Bitlis",
+    "region": "Doğu Anadolu",
+    "lat": 38.402054,
+    "lon": 42.108457
+  },
+  {
+    "city": "Bolu",
+    "region": "Karadeniz",
+    "lat": 40.733295,
+    "lon": 31.611048
+  },
+  {
+    "city": "Burdur",
+    "region": "Akdeniz",
+    "lat": 37.724839,
+    "lon": 30.288729
+  },
+  {
+    "city": "Bursa",
+    "region": "Marmara",
+    "lat": 39.770909,
+    "lon": 28.88541
+  },
+  {
+    "city": "Çanakkale",
+    "region": "Marmara",
+    "lat": 40.146271,
+    "lon": 26.402889
+  },
+  {
+    "city": "Çankırı",
+    "region": "Karadeniz",
+    "lat": 40.597195,
+    "lon": 33.62127
+  },
+  {
+    "city": "Çorum",
+    "region": "Karadeniz",
+    "lat": 40.549911,
+    "lon": 34.953734
+  },
+  {
+    "city": "Denizli",
+    "region": "Ege",
+    "lat": 37.427378,
+    "lon": 29.35051
+  },
+  {
+    "city": "Diyarbakır",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.917321,
+    "lon": 40.208291
+  },
+  {
+    "city": "Düzce",
+    "region": "Karadeniz",
+    "lat": 40.839153,
+    "lon": 31.159536
+  },
+  {
+    "city": "Edirne",
+    "region": "Marmara",
+    "lat": 41.675933,
+    "lon": 26.558722
+  },
+  {
+    "city": "Elazığ",
+    "region": "Doğu Anadolu",
+    "lat": 38.674716,
+    "lon": 39.222713
+  },
+  {
+    "city": "Erzincan",
+    "region": "Doğu Anadolu",
+    "lat": 39.746755,
+    "lon": 39.49103
+  },
+  {
+    "city": "Erzurum",
+    "region": "Doğu Anadolu",
+    "lat": 39.92185,
+    "lon": 40.682683
+  },
+  {
+    "city": "Eskişehir",
+    "region": "İç Anadolu",
+    "lat": 39.768025,
+    "lon": 30.954108
+  },
+  {
+    "city": "Gaziantep",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.425286,
+    "lon": 37.689419
+  },
+  {
+    "city": "Giresun",
+    "region": "Karadeniz",
+    "lat": 40.917445,
+    "lon": 38.384786
+  },
+  {
+    "city": "Gümüşhane",
+    "region": "Karadeniz",
+    "lat": 40.461784,
+    "lon": 39.475734
+  },
+  {
+    "city": "Hakkari",
+    "region": "Doğu Anadolu",
+    "lat": 37.576696,
+    "lon": 43.737786
+  },
+  {
+    "city": "Hatay",
+    "region": "Akdeniz",
+    "lat": 36.114338,
+    "lon": 36.24956
+  },
+  {
+    "city": "Iğdır",
+    "region": "Doğu Anadolu",
+    "lat": 39.921878,
+    "lon": 44.046796
+  },
+  {
+    "city": "Isparta",
+    "region": "Akdeniz",
+    "lat": 37.763672,
+    "lon": 30.555057
+  },
+  {
+    "city": "İstanbul",
+    "region": "Marmara",
+    "lat": 40.874166,
+    "lon": 29.129325
+  },
+  {
+    "city": "İzmir",
+    "region": "Ege",
+    "lat": 38.803427,
+    "lon": 26.971373
+  },
+  {
+    "city": "Kahramanmaraş",
+    "region": "Akdeniz",
+    "lat": 38.243855,
+    "lon": 36.915287
+  },
+  {
+    "city": "Karabük",
+    "region": "Karadeniz",
+    "lat": 41.19554,
+    "lon": 32.623115
+  },
+  {
+    "city": "Karaman",
+    "region": "İç Anadolu",
+    "lat": 37.18085,
+    "lon": 33.219455
+  },
+  {
+    "city": "Kars",
+    "region": "Doğu Anadolu",
+    "lat": 40.607076,
+    "lon": 43.094752
+  },
+  {
+    "city": "Kastamonu",
+    "region": "Karadeniz",
+    "lat": 41.376536,
+    "lon": 33.777009
+  },
+  {
+    "city": "Kayseri",
+    "region": "İç Anadolu",
+    "lat": 39.001463,
+    "lon": 36.17099
+  },
+  {
+    "city": "Kırıkkale",
+    "region": "İç Anadolu",
+    "lat": 39.885075,
+    "lon": 33.578531
+  },
+  {
+    "city": "Kırklareli",
+    "region": "Marmara",
+    "lat": 41.737022,
+    "lon": 27.223552
+  },
+  {
+    "city": "Kırşehir",
+    "region": "İç Anadolu",
+    "lat": 39.146114,
+    "lon": 34.160559
+  },
+  {
+    "city": "Kilis",
+    "region": "Güneydoğu Anadolu",
+    "lat": 36.716555,
+    "lon": 37.114607
+  },
+  {
+    "city": "Kocaeli",
+    "region": "Marmara",
+    "lat": 40.712928,
+    "lon": 29.928697
+  },
+  {
+    "city": "Konya",
+    "region": "İç Anadolu",
+    "lat": 37.238711,
+    "lon": 32.118947
+  },
+  {
+    "city": "Kütahya",
+    "region": "Ege",
+    "lat": 39.419911,
+    "lon": 29.985789
+  },
+  {
+    "city": "Malatya",
+    "region": "Doğu Anadolu",
+    "lat": 38.290898,
+    "lon": 38.044429
+  },
+  {
+    "city": "Manisa",
+    "region": "Ege",
+    "lat": 38.516222,
+    "lon": 27.935939
+  },
+  {
+    "city": "Mardin",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.32098,
+    "lon": 40.72513
+  },
+  {
+    "city": "Mersin",
+    "region": "Akdeniz",
+    "lat": 36.802059,
+    "lon": 34.63321
+  },
+  {
+    "city": "Muğla",
+    "region": "Ege",
+    "lat": 37.034399,
+    "lon": 27.430651
+  },
+  {
+    "city": "Muş",
+    "region": "Doğu Anadolu",
+    "lat": 38.732222,
+    "lon": 41.489893
+  },
+  {
+    "city": "Nevşehir",
+    "region": "İç Anadolu",
+    "lat": 38.587156,
+    "lon": 34.719663
+  },
+  {
+    "city": "Niğde",
+    "region": "İç Anadolu",
+    "lat": 37.969849,
+    "lon": 34.676449
+  },
+  {
+    "city": "Ordu",
+    "region": "Karadeniz",
+    "lat": 40.792495,
+    "lon": 37.017744
+  },
+  {
+    "city": "Osmaniye",
+    "region": "Akdeniz",
+    "lat": 37.073359,
+    "lon": 36.250767
+  },
+  {
+    "city": "Rize",
+    "region": "Karadeniz",
+    "lat": 41.024825,
+    "lon": 40.519914
+  },
+  {
+    "city": "Sakarya",
+    "region": "Marmara",
+    "lat": 40.775521,
+    "lon": 30.40203
+  },
+  {
+    "city": "Samsun",
+    "region": "Karadeniz",
+    "lat": 41.493655,
+    "lon": 36.081049
+  },
+  {
+    "city": "Siirt",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.927362,
+    "lon": 41.94218
+  },
+  {
+    "city": "Sinop",
+    "region": "Karadeniz",
+    "lat": 42.02658,
+    "lon": 35.151151
+  },
+  {
+    "city": "Sivas",
+    "region": "İç Anadolu",
+    "lat": 39.750357,
+    "lon": 37.014517
+  },
+  {
+    "city": "Şanlıurfa",
+    "region": "Güneydoğu Anadolu",
+    "lat": 36.708295,
+    "lon": 38.948682
+  },
+  {
+    "city": "Şırnak",
+    "region": "Güneydoğu Anadolu",
+    "lat": 37.548722,
+    "lon": 42.361879
+  },
+  {
+    "city": "Tekirdağ",
+    "region": "Marmara",
+    "lat": 41.286248,
+    "lon": 27.999468
+  },
+  {
+    "city": "Tokat",
+    "region": "Karadeniz",
+    "lat": 40.323353,
+    "lon": 36.552162
+  },
+  {
+    "city": "Trabzon",
+    "region": "Karadeniz",
+    "lat": 41.021628,
+    "lon": 39.570673
+  },
+  {
+    "city": "Tunceli",
+    "region": "Doğu Anadolu",
+    "lat": 39.106064,
+    "lon": 39.548269
+  },
+  {
+    "city": "Uşak",
+    "region": "Ege",
+    "lat": 38.67404,
+    "lon": 29.405842
+  },
+  {
+    "city": "Van",
+    "region": "Doğu Anadolu",
+    "lat": 38.123716,
+    "lon": 42.807734
+  },
+  {
+    "city": "Yalova",
+    "region": "Marmara",
+    "lat": 40.658253,
+    "lon": 29.269992
+  },
+  {
+    "city": "Yozgat",
+    "region": "İç Anadolu",
+    "lat": 39.822197,
+    "lon": 34.808097
+  },
+  {
+    "city": "Zonguldak",
+    "region": "Karadeniz",
+    "lat": 41.452677,
+    "lon": 31.787598
+  }
+]
