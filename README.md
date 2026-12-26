@@ -1,13 +1,39 @@
 # Türkiye Gezi
 
-Türkiye'yi keşfetmek, gezdiğin yerleri haritada işaretlemek ve kendi gezi anılarını saklamak için ücretsiz bir platform.
+Türkiye'yi keşfetmek, gezdiğin şehirleri haritada işaretlemek ve gezi anılarını kaydetmek için ücretsiz bir platform.
 
-## İlk sürüm
-- Türkiye haritası üzerinde gezi noktalarını görüntüleme
-- Gezi kaydı ekleme, düzenleme ve silme
-- Anıları varsayılan olarak özel tutma; istenirse herkese açma
-- Şehir ve bölge filtreleme
-- Kayıtları şimdilik tarayıcıda saklama (hesap/sunucu senkronizasyonu sonraki aşama)
+## Mevcut ilk sürüm
+
+- Türkiye'nin 81 ilini şehir listesinde ve koordinat noktalarında gösterme
+- Şehir ve coğrafi bölge filtreleme
+- Gezi kaydı ekleme ve silme
+- Gezi adı, tarih ve not saklama
+- Anı görünürlüğü tercihini özel varsayılanıyla kaydetme
+- Gezi kayıtlarını tarayıcıdaki localStorage alanında saklama
+
+## Önemli sınırlar
+
+- Kayıtlar şu an yalnızca kullanıcının mevcut tarayıcısında/cihazında saklanır; hesaplar arası senkronizasyon ve yedekleme yoktur.
+- Herkese açık profil ve anıların diğer kullanıcılara sunulması henüz etkin değildir. Görünürlük seçimi şimdilik kayıt tercihi olarak tutulur.
+- Harita görünümü koordinatlarla işaretlenmiş bir ilk sürüm görselleştirmesidir; il sınırlarını gösteren ayrıntılı coğrafi harita değildir.
 
 ## Geliştirme
-`npm install` ardından `npm run dev`.
+
+Node.js 22 önerilir.
+
+```bash
+npm install
+npm run dev
+```
+
+Kontroller:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Veri kaynağı
+
+81 il için ad, bölge ve koordinat verisi [AEKHer/il-ilce-koordinat](https://github.com/AEKHer/il-ilce-koordinat) projesinden alınmıştır. Kaynak proje MIT lisanslıdır; telif bildirimi `THIRD_PARTY_NOTICES.md` dosyasında yer alır.
