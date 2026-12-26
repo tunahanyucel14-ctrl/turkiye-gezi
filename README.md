@@ -4,18 +4,22 @@ Türkiye'yi keşfetmek, gezdiğin şehirleri haritada işaretlemek ve gezi anıl
 
 ## Mevcut ilk sürüm
 
-- Türkiye'nin 81 ilini şehir listesinde ve koordinat noktalarında gösterme
+- OpenStreetMap tabanlı etkileşimli Türkiye haritası ve 81 il işaretçisi
 - Şehir ve coğrafi bölge filtreleme
 - Gezi kaydı ekleme ve silme
 - Gezi adı, tarih ve not saklama
 - Anı görünürlüğü tercihini özel varsayılanıyla kaydetme
-- Gezi kayıtlarını tarayıcıdaki localStorage alanında saklama
+- E-posta bağlantısıyla Supabase Auth girişi ve oturum yenileme
+- Profil düzenleme ve herkese açık kullanıcı profili
+- Paylaşım izni verilen gezi anılarının herkese açık profilde gösterilmesi
+- Eski cihaz kayıtlarını kullanıcının onayıyla Supabase hesabına aktarma
+- Giriş yapmadan kullanılan gezileri tarayıcıdaki localStorage alanında saklama
 
 ## Önemli sınırlar
 
-- Kayıtlar şu an yalnızca kullanıcının mevcut tarayıcısında/cihazında saklanır; hesaplar arası senkronizasyon ve yedekleme yoktur.
-- Herkese açık profil ve anıların diğer kullanıcılara sunulması henüz etkin değildir. Görünürlük seçimi şimdilik kayıt tercihi olarak tutulur.
-- Harita görünümü koordinatlarla işaretlenmiş bir ilk sürüm görselleştirmesidir; il sınırlarını gösteren ayrıntılı coğrafi harita değildir.
+- Giriş yapmadan oluşturulan kayıtlar yalnızca cihazda saklanır. `/hesabim` sayfasından kullanıcı onayıyla hesaba aktarılabilir.
+- Hesaba aktarılmış kayıtların paylaşımı, gezi eklenirken seçilen görünürlük ayarına bağlıdır.
+- Harita OpenStreetMap altlık haritası ve 81 il işaretçisi kullanır; idari il sınırları henüz çizilmez.
 
 ## Geliştirme
 
